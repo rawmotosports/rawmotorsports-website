@@ -155,9 +155,9 @@ if(cf){
   const EXTRA={updates:['Car','e.g. Suzuki Jimny'],member:['Rally experience','e.g. navigated two TSD rallies'],volunteer:['Any rally experience?','e.g. first time'],sponsor:['Company','e.g. your brand'],media:['Publication or channel','e.g. newspaper, YouTube'],other:['Subject','What it is about']};
   const KEY={updates:'Car',member:'Experience',volunteer:'Experience',sponsor:'Company',media:'Outlet',other:'Subject'};
   const INTENT={updates:'get updates on the 9th Wild Adventure Rally. Please send the Supplementary Regulations and entry form when they are issued.',member:'ask about RAW membership.',volunteer:'volunteer as a marshal or official at the next RAW event.',sponsor:'talk about partnering with RAW. Please send the sponsor deck.',media:'cover the Wild Adventure Rally as media. Please send the press kit.',other:'ask the RAW team something.'};
-  const SEC=[SITE.whatsapp||'918298126998','Tirthankar Bose, Secretary, on +91 82981 26998'];
+  const SEC=[SITE.whatsapp||'919471357555','the RAW helpline on +91 94713 57555'];
   const MAILTO={updates:SITE.email_entries,member:SITE.email_info,volunteer:SITE.email_info,other:SITE.email_info,sponsor:SITE.email_partners,media:SITE.email_info};
-  const mailFor=t=>MAILTO[t]||SITE.email||'info@rawmotorsports.in';
+  const mailFor=t=>MAILTO[t]||SITE.email||'flagin@rawmotorsports.in';
   const SUBJ={updates:'9th WAR entry pack',sponsor:'Partnership',media:'Media',member:'Membership',volunteer:'Marshal / volunteer'};
   const mailHref=(t,text)=>'mailto:'+mailFor(t)+'?subject='+encodeURIComponent('RAW Motorsports: '+(SUBJ[t]||'Enquiry'))+'&body='+encodeURIComponent(text);
   function sync(){const e=EXTRA[topic.value]||EXTRA.other;exL.textContent=e[0];ex.placeholder=e[1];}
@@ -191,7 +191,7 @@ if(sf)sf.addEventListener('submit',async e=>{
   e.preventDefault();const err=$('#sf-err'),out=$('#sf-out');err.hidden=true;out.hidden=true;
   const ref=$('#s-ref').value.trim(),ph=$('#s-ph').value.trim();
   if(!ref||!ph){err.textContent='Enter your entry reference and the driver’s mobile number.';err.hidden=false;return;}
-  if(STATIC){out.innerHTML='<b>Online status checks open with online entries</b><p class="small">Entries for the 9th Wild Adventure Rally open on 10 February 2027 (provisional). Until then, ask the Secretary, Tirthankar Bose, on <a href="tel:+918298126998">+91 82981 26998</a> or <a href="https://wa.me/918298126998">WhatsApp</a>, quoting your reference.</p>';out.hidden=false;return;}
+  if(STATIC){out.innerHTML='<b>Online status checks open with online entries</b><p class="small">Entries for the 9th Wild Adventure Rally open on 10 February 2027 (provisional). Until then, call the RAW helpline on <a href="tel:+919471357555">+91 94713 57555</a> or message it on <a href="https://wa.me/919471357555">WhatsApp</a>, quoting your reference.</p>';out.hidden=false;return;}
   try{const r=await api('/api/entries/status?ref='+encodeURIComponent(ref)+'&phone='+encodeURIComponent(ph));
     out.innerHTML=`<b>${esc(r.event)}</b><table class="sum"><tr><td>Reference</td><td>${esc(r.ref)}</td></tr><tr><td>Entry status</td><td>${esc(r.status)}</td></tr><tr><td>Payment</td><td>${esc(r.payment_status)} · ${inr(r.amount)}</td></tr><tr><td>Submitted</td><td>${esc(new Date(r.created_at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'}))}</td></tr></table>`;out.hidden=false;}
   catch(ex){err.textContent=ex.message;err.hidden=false;}
