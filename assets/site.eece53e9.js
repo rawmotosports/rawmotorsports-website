@@ -204,10 +204,10 @@ if(sf)sf.addEventListener('submit',async e=>{
   const steps=$$('fieldset[data-step]',form),prog=$$('#ef-prog li'),err=$('#ef-err');let step=0;
   const fees=EV.fees||[],cats=EV.categories||{league:[],open:[]};
   $('#ef-types').innerHTML=fees.map((f,i)=>`<label class="opt-card"><input type="radio" name="entry_type" value="${esc(f.code)}"${i===0?' checked':''}><b>${esc(f.label)}</b><span>${inr(f.amount)}</span></label>`).join('');
-  $('#ef-extra-fee').textContent=inr(EV.extra_category_fee||0);$('#ef-team-fee').textContent=inr(EV.team_fee||0);$('#ef-terms').textContent=EV.terms||'';
+  $('#ef-extra-fee').textContent=inr(EV.extra_category_fee||0);$('#ef-terms').textContent=EV.terms||'';
   $('#ef-docs').innerHTML=(EV.docs||[]).map(d=>`<div class="field"><label for="doc-${esc(d.code)}">${esc(d.label)}${d.required?' <span class="req">*</span>':''}</label><input id="doc-${esc(d.code)}" type="file" name="${esc(d.code)}" accept="image/jpeg,image/png,application/pdf"${d.required?' required':''}></div>`).join('');
   const type=()=>{const c=form.querySelector('input[name=entry_type]:checked');return c?c.value:'';};
-  function amount(){const f=fees.find(x=>x.code===type());let a=f?f.amount:0;const n=form.querySelectorAll('input[name=extra_categories]:checked').length;a+=n*(EV.extra_category_fee||0);if($('#ef-team').checked)a+=(EV.team_fee||0);return {a,n,f};}
+  function amount(){const f=fees.find(x=>x.code===type());let a=f?f.amount:0;const n=form.querySelectorAll('input[name=extra_categories]:checked').length;a+=n*(EV.extra_category_fee||0);return {a,n,f};}
   function total(){$('#ef-total').textContent=inr(amount().a);}
   function syncCats(){const t=type(),L=t==='league'||t==='league_open',O=t==='open'||t==='league_open';
     const opts=[...(L?cats.league.map(c=>['League · '+c,'League: '+c]):[]),...(O?cats.open.map(c=>['Open · '+c,'Open: '+c]):[])];
@@ -215,7 +215,7 @@ if(sf)sf.addEventListener('submit',async e=>{
     $('#ef-extra-wrap').hidden=!L;$('#ef-extra').innerHTML=L?cats.league.map(c=>`<label><input type="checkbox" name="extra_categories" value="${esc(c)}"> ${esc(c)}</label>`).join(''):'';total();}
   form.addEventListener('change',e=>{if(e.target.name==='entry_type')syncCats();else total();});syncCats();
   function summary(){const {a,n,f}=amount();const fd=new FormData(form);const rows=[['Event',EV.name],['Entry',f?f.label:''],['Category',fd.get('category')],['Driver',fd.get('driver_name')],['Navigator',fd.get('nav_name')],['Car',[fd.get('vehicle_make'),fd.get('vehicle_model'),fd.get('vehicle_reg')].filter(Boolean).join(' · ')]];
-    let h=rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1]||'')}</td></tr>`).join('');h+=`<tr><td>${esc(f?f.label:'Entry')}</td><td>${inr(f?f.amount:0)}</td></tr>`;if(n)h+=`<tr><td>Extra League categories × ${n}</td><td>${inr(n*(EV.extra_category_fee||0))}</td></tr>`;if($('#ef-team').checked)h+=`<tr><td>Team entry</td><td>${inr(EV.team_fee||0)}</td></tr>`;h+=`<tr><td><b>Total</b></td><td><b>${inr(a)}</b></td></tr>`;$('#ef-sum').innerHTML=h;}
+    let h=rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1]||'')}</td></tr>`).join('');h+=`<tr><td>${esc(f?f.label:'Entry')}</td><td>${inr(f?f.amount:0)}</td></tr>`;if(n)h+=`<tr><td>Extra League categories × ${n}</td><td>${inr(n*(EV.extra_category_fee||0))}</td></tr>`;h+=`<tr><td><b>Total</b></td><td><b>${inr(a)}</b></td></tr>`;$('#ef-sum').innerHTML=h;}
   function show(i){step=i;steps.forEach((f,j)=>{f.hidden=j!==i;});prog.forEach((p,j)=>{p.classList.toggle('done',j<i);if(j===i)p.setAttribute('aria-current','step');else p.removeAttribute('aria-current');});$('#ef-back').hidden=i===0;$('#ef-next').hidden=i===steps.length-1;$('#ef-submit').hidden=i!==steps.length-1;err.hidden=true;if(i===steps.length-1)summary();form.scrollIntoView({block:'start'});}
   function check(i){const bad=[...steps[i].querySelectorAll('input,select')].filter(el=>!el.checkValidity());if(i===0&&!$('#ef-cat').value)bad.unshift($('#ef-cat'));
     if(bad.length){const lab=form.querySelector(`label[for="${bad[0].id}"]`);err.textContent='Please complete: '+(lab?lab.textContent.replace('*','').trim():'the highlighted field')+'.';err.hidden=false;bad[0].focus();return false;}return true;}
