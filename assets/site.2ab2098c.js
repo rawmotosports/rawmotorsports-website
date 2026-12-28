@@ -156,7 +156,7 @@ if(cf){
   const KEY={updates:'Car',member:'Experience',volunteer:'Experience',sponsor:'Company',media:'Outlet',other:'Subject'};
   const INTENT={updates:'get updates on the 9th Wild Adventure Rally. Please send the Supplementary Regulations and entry form when they are issued.',member:'ask about RAW membership.',volunteer:'volunteer as a marshal or official at the next RAW event.',sponsor:'talk about partnering with RAW. Please send the sponsor deck.',media:'cover the Wild Adventure Rally as media. Please send the press kit.',other:'ask the RAW team something.'};
   const SEC=[SITE.whatsapp||'919471357555','the RAW helpline on +91 94713 57555'];
-  const MAILTO={updates:SITE.email_entries,member:SITE.email_info,volunteer:SITE.email_events||SITE.email_info,other:SITE.email_info,sponsor:SITE.email_partners,media:SITE.email_partners};
+  const MAILTO={updates:SITE.email_entries,member:SITE.email_admin||SITE.email_info,volunteer:SITE.email_events||SITE.email_info,other:SITE.email_info,sponsor:SITE.email_partners,media:SITE.email_partners};
   const mailFor=t=>MAILTO[t]||SITE.email||'flagin@rawmotorsports.in';
   const SUBJ={updates:'9th WAR entry pack',sponsor:'Partnership',media:'Media',member:'Membership',volunteer:'Marshal / volunteer'};
   const mailHref=(t,text)=>'mailto:'+mailFor(t)+'?subject='+encodeURIComponent('RAW Motorsports: '+(SUBJ[t]||'Enquiry'))+'&body='+encodeURIComponent(text);
