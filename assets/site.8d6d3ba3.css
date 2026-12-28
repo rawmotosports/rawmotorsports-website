@@ -472,6 +472,8 @@ input[type=checkbox],input[type=radio]{width:20px;height:20px;accent-color:var(-
 .ft p a,.ft-legal span a{text-decoration:underline}
 .ft address a{display:inline-flex;align-items:center;min-height:44px}
 .ft address{font-style:normal;line-height:1.7}
+.ft-social{margin:10px 0 0;display:flex;flex-wrap:wrap;gap:0 14px}
+.ft-social a{display:inline-flex;align-items:center;min-height:44px}
 .ft-aff{display:flex;flex-wrap:wrap;gap:var(--s6);align-items:center;margin-top:var(--s7);padding-top:var(--s6);border-top:1px solid rgba(243,240,234,.1)}
 .ft-aff a{display:inline-flex;min-height:44px;align-items:center}.ft-aff img{height:44px;width:auto}
 .ft-aff p{margin:0;font-size:.84rem;max-width:62ch}
